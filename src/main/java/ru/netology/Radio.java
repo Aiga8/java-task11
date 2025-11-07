@@ -1,19 +1,33 @@
 package ru.netology;
 
 public class Radio {
-    private static final int MAX_STATION = 9;
-    private static final int MAX_VOLUME = 10;
+    
     private static final int MIN_STATION = 0;
-    private static final int MIN_VOLUME = 0;
+    private int stationCount;
     private int currentStation;
+
+    private static final int MIN_VOLUME = 0;
+    private static final int MAX_VOLUME = 100;
     private int currentVolume;
+
+    public Radio() {
+        this.stationCount = 10;
+    }
+
+    public Radio(int stationCount) {
+        if (stationCount <= 0) {
+            this.stationCount = 10;
+        } else {
+            this.stationCount = stationCount;
+        }
+    }
 
     public int getCurrentStation() {
         return currentStation;
     }
 
     public void setCurrentStation(int newStation) {
-        if (newStation > MAX_STATION) {
+        if (newStation > stationCount - 1) {
             return;
         }
 
@@ -22,6 +36,23 @@ public class Radio {
         }
 
         currentStation = newStation;
+    }
+
+    public void next() {
+        if (currentStation < stationCount - 1) {
+            currentStation = currentStation + 1;
+        } else {
+            currentStation = MIN_STATION;
+        }
+    }
+
+    public void prev() {
+        if (currentStation <= MIN_STATION) {
+            currentStation = stationCount - 1;
+        }
+        else {
+            currentStation = currentStation - 1;
+        }
     }
 
     public int getCurrentVolume() {
@@ -39,25 +70,6 @@ public class Radio {
 
         currentVolume = newVolume;
     }
-
-
-    public void next() {
-        if (currentStation < MAX_STATION) {
-            currentStation = currentStation + 1;
-        } else {
-            currentStation = MIN_STATION;
-        }
-    }
-
-    public void prev() {
-        if (currentStation > MIN_STATION) {
-            currentStation = currentStation - 1;
-        }
-        else {
-            currentStation = MAX_STATION;
-        }
-    }
-
 
     public void increaseVolume() {
         if (currentVolume < MAX_VOLUME) {
