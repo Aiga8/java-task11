@@ -1,5 +1,8 @@
 package ru.netology;
 
+import lombok.Getter;
+
+@Getter
 public class Radio {
     
     private static final int MIN_STATION = 0;
@@ -20,10 +23,6 @@ public class Radio {
         } else {
             this.stationCount = stationCount;
         }
-    }
-
-    public int getCurrentStation() {
-        return currentStation;
     }
 
     public void setCurrentStation(int newStation) {
@@ -53,10 +52,6 @@ public class Radio {
         else {
             currentStation = currentStation - 1;
         }
-    }
-
-    public int getCurrentVolume() {
-        return currentVolume;
     }
 
     public void setCurrentVolume(int newVolume) {
